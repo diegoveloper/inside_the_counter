@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_scene/scene.dart';
 
 import 'app_snapshot.dart';
+import 'entering_message.dart';
 import 'player.dart';
 import 'ribbon.dart';
 import 'timeline.dart';
@@ -48,6 +49,8 @@ class InsideTheCounterState extends State<InsideTheCounter>
   Player? _player;
   Eye? _eye;
   double _time = 0;
+
+  /// From the tap on the ribbon until the first frame in 3D.
   bool _entering = false;
   bool _landed = false;
 
@@ -107,7 +110,22 @@ class InsideTheCounterState extends State<InsideTheCounter>
 
   Future<void> enter() async {
     if (_entering || _world != null) return;
-    _entering = true;
+    setState(() => _entering = true);
+    try {
+      await _build();
+    } catch (_) {
+      // Back to the flat app, ready for another try.
+      if (mounted) setState(() => _entering = false);
+      rethrow;
+    }
+  }
+
+  Future<void> _build() async {
+    // Building blocks the app for a moment. The message has to be on screen
+    // by then, and not only laid out.
+    await WidgetsBinding.instance.endOfFrame;
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    if (!mounted) return;
     final ratio = View.of(context).devicePixelRatio;
     final snapshot = await AppSnapshot.take(
       _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary,
@@ -115,7 +133,6 @@ class InsideTheCounterState extends State<InsideTheCounter>
       ratio,
     );
     final world = await CounterWorld.build(snapshot);
-    _entering = false;
     if (!mounted) return world.scene.dispose();
     _focus = FocusManager.instance.primaryFocus;
     _handleBack(true);
@@ -163,6 +180,7 @@ class InsideTheCounterState extends State<InsideTheCounter>
   void _tick(Duration _, double dt) {
     final world = _world;
     if (world == null) return;
+    if (_entering) setState(() => _entering = false);
     final freeze = widget.freezeAt;
     _time = freeze?.value ?? _time + dt.clamp(0, 1 / 20);
     if (_time >= Timeline.impact && !_landed) {
@@ -267,6 +285,7 @@ class InsideTheCounterState extends State<InsideTheCounter>
               onJump: player.jump,
               onLeave: leave,
             ),
+          if (_entering) const EnteringMessage(),
         ],
       ),
     );

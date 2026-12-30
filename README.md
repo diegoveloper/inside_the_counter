@@ -6,7 +6,7 @@ The ribbon peels off, the page burns away, and the camera falls into the app. Th
 
 [![The counter app turning into a 3D world](docs/demo.gif)](docs/demo.mp4)
 
-Click it for the version with sound.
+Click it for the version with sound, or [try it in your browser](https://diegoveloper.github.io/inside_the_counter/).
 
 It is built with Flutter and [flutter_scene](https://pub.dev/packages/flutter_scene). There are no 3D models in the project, all the geometry is generated from the widgets when you tap the ribbon.
 
@@ -23,7 +23,7 @@ flutter run
 
 The shaders are compiled for your Flutter version during the build, so the first one takes longer than usual.
 
-I have run it on macOS and on the Android emulator. To run it on an iPhone, open `ios/Runner.xcworkspace` in Xcode and choose your own team under Signing & Capabilities.
+I have run it on macOS, on the Android emulator and in Chrome. To run it on an iPhone, open `ios/Runner.xcworkspace` in Xcode and choose your own team under Signing & Capabilities.
 
 ## Controls
 
@@ -59,6 +59,7 @@ lib/
   main.dart                   the counter app
   inside/
     inside_the_counter.dart   wrapper widget, input, going in and out
+    entering_message.dart     shown while the 3D world loads
     app_snapshot.dart         reads the live widget tree
     extrude.dart              turns flat shapes into meshes
     ribbon.dart               the DEBUG ribbon, flat and in 3D

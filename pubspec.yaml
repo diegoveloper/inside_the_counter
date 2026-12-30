@@ -72,6 +72,9 @@ flutter:
         - android
         - linux
         - windows
+    - path: flutter_scene_generated/opengl_es/
+      platforms:
+        - web
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
