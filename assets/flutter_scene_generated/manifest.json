@@ -1,0 +1,38 @@
+{
+  "schema": 3,
+  "package": "inside_the_counter",
+  "entries": [
+    {
+      "family": "shaderBundle",
+      "id": "variants",
+      "owner": "scene3d",
+      "file": "metal_desktop/shaderbundle.variants.50fa5c22.shaderbundle",
+      "stamp": "3872b4fea7d575a0",
+      "target": "metalDesktop"
+    },
+    {
+      "family": "shaderBundle",
+      "id": "variants",
+      "owner": "scene3d",
+      "file": "opengl_es/shaderbundle.variants.9bdcc07d.shaderbundle",
+      "stamp": "66d81f2340732c82",
+      "target": "openglEs"
+    },
+    {
+      "family": "shaderVariants",
+      "id": "variants",
+      "owner": "scene3d",
+      "file": "metal_desktop/shadervariants.variants.e4cf3e65.json",
+      "stamp": "3872b4fea7d575a0",
+      "target": "metalDesktop"
+    },
+    {
+      "family": "shaderVariants",
+      "id": "variants",
+      "owner": "scene3d",
+      "file": "opengl_es/shadervariants.variants.5c1e0ddf.json",
+      "stamp": "66d81f2340732c82",
+      "target": "openglEs"
+    }
+  ]
+}

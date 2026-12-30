@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "generic": "5c5e38ff668b09ba",
+  "variants": [
+    {
+      "entry": "Standard_0003cd60",
+      "family": "Standard",
+      "features": [
+        "shadows",
+        "irradianceField",
+        "environmentBlending",
+        "ambientOcclusion",
+        "pointShadows",
+        "pcssShadows",
+        "varianceShadows",
+        "shadowTransmission",
+        "punctualLights"
+      ]
+    },
+    {
+      "entry": "Standard_0003cd70",
+      "family": "Standard",
+      "features": [
+        "radianceCube",
+        "shadows",
+        "irradianceField",
+        "environmentBlending",
+        "ambientOcclusion",
+        "pointShadows",
+        "pcssShadows",
+        "varianceShadows",
+        "shadowTransmission",
+        "punctualLights"
+      ]
+    },
+    {
+      "entry": "Standard_00020d40",
+      "family": "Standard",
+      "features": [
+        "irradianceField",
+        "environmentBlending",
+        "ambientOcclusion",
+        "pointShadows",
+        "punctualLights"
+      ]
+    },
+    {
+      "entry": "Standard_00020d50",
+      "family": "Standard",
+      "features": [
+        "radianceCube",
+        "irradianceField",
+        "environmentBlending",
+        "ambientOcclusion",
+        "pointShadows",
+        "punctualLights"
+      ]
+    }
+  ]
+}
