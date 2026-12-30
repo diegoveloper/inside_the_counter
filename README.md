@@ -67,6 +67,7 @@ lib/
     timeline.dart             animation timing and camera path
     player.dart               movement and jumping
     touch_controls.dart       stick and buttons for phones
+    keyboard_hints.dart       which keys to use, on desktop
     units.dart                pixels to 3D units
 ```
 

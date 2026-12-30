@@ -6,6 +6,7 @@ import 'package:flutter_scene/scene.dart';
 
 import 'app_snapshot.dart';
 import 'entering_message.dart';
+import 'keyboard_hints.dart';
 import 'player.dart';
 import 'ribbon.dart';
 import 'timeline.dart';
@@ -121,10 +122,12 @@ class InsideTheCounterState extends State<InsideTheCounter>
   }
 
   Future<void> _build() async {
-    // Building blocks the app for a moment. The message has to be on screen
-    // by then, and not only laid out.
+    // Building blocks the app for a moment. The message has to be fully on
+    // screen by then.
     await WidgetsBinding.instance.endOfFrame;
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await Future<void>.delayed(
+      EnteringMessage.fade + const Duration(milliseconds: 50),
+    );
     if (!mounted) return;
     final ratio = View.of(context).devicePixelRatio;
     final snapshot = await AppSnapshot.take(
@@ -278,14 +281,16 @@ class InsideTheCounterState extends State<InsideTheCounter>
                 cameraBuilder: (_) => _eye!.camera,
               ),
             ),
-          if (_player case final player?
-              when world != null && !_leaving && _isPhone)
-            TouchControls(
-              onMove: (stick) => player.stick = stick,
-              onJump: player.jump,
-              onLeave: leave,
-            ),
-          if (_entering) const EnteringMessage(),
+          if (_player case final player? when world != null && !_leaving)
+            if (_isPhone)
+              TouchControls(
+                onMove: (stick) => player.stick = stick,
+                onJump: player.jump,
+                onLeave: leave,
+              )
+            else
+              KeyboardHints(onLeave: leave),
+          EnteringMessage(visible: _entering),
         ],
       ),
     );
